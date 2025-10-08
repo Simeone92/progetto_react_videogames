@@ -11,47 +11,29 @@ import ProtectedWrapper from "../components/ProtectedWrapper.jsx";
 
 const router = createBrowserRouter([
   {
-    path: "/login",
-    element: <Login />,
-  },
-  {
-    path: "/register",
-    element: <Register />,
-  },
-
-
-  {
     path: "/",
     Component: Layout, 
     children: [
       {
-        path: "/", 
+        path: "login",       
+        element: <Login />,
+      },
+      {
+        path: "register",    
+        element: <Register />,
+      },
+      {
+        path: "",     
         element: <ProtectedWrapper />,
         children: [
-          {
-            index: true, 
-            element: <Home />
-          },
-          {
-            path: "GameCatalog",
-            element: <GameCatalog />
-          },
-          {
-            path: "games/:slug/:id",
-            element: <GamesDetailsPage />
-          },
-          {
-            path: "demo/:slug",
-            element: <GenreDetailsPage />
-          },
-          {
-            path: "search",
-            element: <SearchPage />
-          },
-         
-        ]
+          { index: true, element: <Home /> },
+          { path: "GameCatalog", element: <GameCatalog /> },
+          { path: "games/:slug/:id", element: <GamesDetailsPage /> },
+          { path: "demo/:slug", element: <GenreDetailsPage /> },
+          { path: "search", element: <SearchPage /> },
+        ],
       },
-    ]
+    ],
   },
 ]);
 
