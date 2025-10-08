@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { supabase } from '../../supabase/supabase-client';
+import supabase from '../../supabase/supabase-client';
 import { RegisterSchema, getErrors, validateField } from '../../lib/validationForm';
 import InputField from '../../components/InputField';
 
