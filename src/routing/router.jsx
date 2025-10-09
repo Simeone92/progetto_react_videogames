@@ -9,7 +9,8 @@ import Register from "../pages/register/index.jsx";
 import Login from "../pages/login/index.jsx";
 import ProtectedWrapper from "../components/ProtectedWrapper.jsx";
 import UserPage from "../pages/Account/index.jsx";
-import NotFoundPage from "../components/NotFoundPage.jsx"; // importazione componente
+import NotFoundPage from "../components/NotFoundPage.jsx";
+import FavoritesPage from "../pages/favorites/index.jsx";
 
 const router = createBrowserRouter([
   {
@@ -28,6 +29,7 @@ const router = createBrowserRouter([
           { path: "demo/:slug", element: <GenreDetailsPage /> },
           { path: "search", element: <SearchPage /> },
           { path: "user-page", element: <UserPage /> },
+          { path: "preferiti", element: <FavoritesPage /> },
         ],
       },
       { path: "*", element: <NotFoundPage /> },

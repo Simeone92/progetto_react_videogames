@@ -1,8 +1,8 @@
-// Contenuto per il file src/components/GamesDetailsPage.jsx
 
 import React from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import useFetch from '../hooks/useFetch';
+import ToggleFavorite from './ToggleFavorite';
 
 const BASE_API_URL = 'https://api.rawg.io/api/games/';
 const API_KEY = '9725505ebbd548c3b390be11060050e5';
@@ -18,7 +18,6 @@ const LoadImage = ({ image, title, className = "" }) => (
   />
 );
 
-// Il nome della funzione rimane GameDetailsPage, ma il nome del file risolve l'importazione
 export default function GameDetailsPage() {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -36,6 +35,7 @@ export default function GameDetailsPage() {
       </div>
     );
   }
+
   if (error) {
     return (
       <div className="flex flex-col justify-center items-center min-h-screen bg-gray-900 text-red-400 p-8">
@@ -44,6 +44,7 @@ export default function GameDetailsPage() {
       </div>
     );
   }
+
   if (!game) {
     return (
       <div className="flex justify-center items-center min-h-screen bg-gray-900 text-white p-8">
@@ -51,6 +52,7 @@ export default function GameDetailsPage() {
       </div>
     );
   }
+
   const genresList = game.genres?.map(g => g.name).join(", ") || 'N/A';
   const platformsList = game.platforms?.map(p => p.platform.name).join(", ") || 'N/A';
   const developersList = game.developers?.map(d => d.name).join(", ") || 'N/A';
@@ -58,20 +60,20 @@ export default function GameDetailsPage() {
 
   return (
     <div className="min-h-screen bg-gray-900 text-white p-4 md:p-12">
-      {/* ... (Header e Titolo) ... */}
-      <header className="mb-10 border-b border-gray-700 pb-6">
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center">
-          <h1 className="text-4xl md:text-6xl font-extrabold text-indigo-400 mb-4 md:mb-0 leading-tight">
-            {game.name}
-          </h1>
+      <header className="mb-10 border-b border-gray-700 pb-6 flex justify-between items-center">
+        <h1 className="text-4xl md:text-6xl font-extrabold text-indigo-400 leading-tight">
+          {game.name}
+        </h1>
+        <div className="flex items-center gap-4">
           <div className="text-3xl font-bold bg-yellow-400 text-gray-900 p-3 rounded-xl flex-shrink-0">
             ⭐ {game.rating || 'N/A'}
           </div>
+          <ToggleFavorite game={game} />
         </div>
       </header>
+
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
         <section className="lg:col-span-2 space-y-8">
-          {/* ... (Immagine e Descrizione) ... */}
           <figure className="overflow-hidden rounded-xl shadow-2xl">
             <LoadImage image={game.background_image} title={game.name} className="max-h-[70vh]" />
           </figure>
@@ -108,7 +110,6 @@ export default function GameDetailsPage() {
               <span className="font-semibold text-white">Generi:</span>
               <span className="text-gray-300 text-right max-w-[60%]">{genresList}</span>
             </li>
-            {/* 🎯 FIX 2A: Aggiungi le altre liste qui: */}
             <li className="flex justify-between items-start">
               <span className="font-semibold text-white">Piattaforme:</span>
               <span className="text-gray-300 text-right max-w-[60%]">{platformsList}</span>
@@ -126,4 +127,4 @@ export default function GameDetailsPage() {
       </div>
     </div>
   );
-} 
+}

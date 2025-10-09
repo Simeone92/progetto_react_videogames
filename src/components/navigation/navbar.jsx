@@ -87,7 +87,7 @@ export default function Navbar() {
                 </Link>
               </li>
               <li className="py-3 px-4 hover:bg-indigo-600 rounded-md">
-                <Link to="/favorites" className="font-bold text-lg">
+                <Link to="/preferiti" className="font-bold text-lg">
                   Preferiti
                 </Link>
               </li>
