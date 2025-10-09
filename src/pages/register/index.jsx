@@ -112,7 +112,6 @@ export default function RegisterPage() {
         })}
       </div>
 
-      {/* Contenuto principale */}
       <div className="relative z-10 flex flex-col items-center justify-center w-full mt-16">
         <h1 className="text-5xl md:text-6xl font-black mb-8 bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400 bg-clip-text text-transparent animate-pulse drop-shadow-lg">
           IL GAMEPLAY INFINITO

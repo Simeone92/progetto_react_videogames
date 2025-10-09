@@ -20,9 +20,12 @@ const AuthGuardPage = () => {
   }, []);
 
   return (
-      <div className="relative flex flex-col items-center justify-center p-8 text-center w-full h-full text-white overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-br from-purple-900 via-blue-900 to-sky-900 opacity-50"></div>
-      <div className="absolute inset-0 overflow-hidden">
+    <div className="relative flex flex-col items-center justify-center p-8 text-center w-full min-h-screen text-white overflow-x-hidden">
+      {/* Sfondo */}
+      <div className="fixed inset-0 bg-gradient-to-br from-purple-900 via-blue-900 to-sky-900 opacity-50"></div>
+
+      {/* Particelle animate */}
+      <div className="fixed inset-0 overflow-hidden">
         {particles.map((particle) => {
           const Icon = particle.Icon;
           return (
@@ -48,6 +51,7 @@ const AuthGuardPage = () => {
           );
         })}
       </div>
+
       <div className="relative z-10">
         <h1 className="text-6xl md:text-7xl font-black mb-6 bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400 bg-clip-text text-transparent animate-pulse">
           IL GAMEPLAY INFINITO
