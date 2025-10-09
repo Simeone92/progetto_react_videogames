@@ -1,7 +1,7 @@
 import React, { useContext, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import SessionContext from "../../context/SessionContext";
-import { useAvatar } from "../../context/AvatarContext";
+import { useAvatar } from "../../hooks/useAvatar";
 import UserDefaultImg from "../../assets/user.png";
 
 export default function Navbar() {
@@ -27,7 +27,7 @@ export default function Navbar() {
   return (
     <nav className="navbar bg-gradient-to-r from-sky-400 via-indigo-500 to-sky-500 text-white shadow-lg px-4">
       <div className="flex-1">
-        <Link to="/" className="btn btn-ghost normal-case text-xl text-white">
+        <Link to="/" className="btn btn-ghost normal-case text-xl text-dark">
           Il Gameplay Infinito
         </Link>
       </div>
@@ -99,13 +99,13 @@ export default function Navbar() {
             </>
           ) : (
             <>
-              <li className="py-3 px-4 hover:bg-indigo-600 rounded-md">
-                <Link to="/login" className="font-bold text-green-600 text-lg">
+              <li className="py-3 px-4 hover:bg-green-600 rounded-md">
+                <Link to="/login" className="font-bold text-blue-800 text-lg">
                   Login
                 </Link>
               </li>
-              <li className="py-3 px-4 hover:bg-indigo-600 rounded-md">
-                <Link to="/register" className="font-bold text-blue-600 text-lg">
+              <li className="py-3 px-4 hover:bg-amber-600 rounded-md">
+                <Link to="/register" className="font-bold text-blue-800 text-lg">
                   Registrati
                 </Link>
               </li>

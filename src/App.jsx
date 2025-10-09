@@ -4,7 +4,7 @@ import { RouterProvider } from "react-router-dom";
 import router from "./routing/router";
 import { SessionProvider } from "./context/SessionContext";
 import SessionContext from "./context/SessionContext";
-import { AvatarProvider } from "./context/AvatarContext";
+import  AvatarProvider  from "./context/AvatarContext";
 
 export default function App() {
   return (

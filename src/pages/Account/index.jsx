@@ -1,36 +1,19 @@
-import { useRef, useState, useEffect } from 'react';
+import { useRef, useState } from 'react';
 import supabase from '../../supabase/supabase-client';
 import { useSupabaseSession } from '../../hooks/useSupabaseSession';
+import { useAvatar } from '../../hooks/useAvatar';
 import { FiCamera } from 'react-icons/fi';
 import { useNavigate } from 'react-router-dom';
 
 export default function AccountPage() {
-  const { user, loading, handleLogout, refreshUser } = useSupabaseSession();
+  const { user, loading, handleLogout } = useSupabaseSession();
+  const { avatarUrl, refreshAvatar } = useAvatar();
   const [uploading, setUploading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
-  const [avatarUrl, setAvatarUrl] = useState(null);
 
   const fileInputRef = useRef(null);
   const navigate = useNavigate();
-
-  useEffect(() => {
-    if (user?.id) {
-      fetchAvatar(`${user.id}/avatar.png`);
-    }
-  }, [user]);
-
-  const fetchAvatar = async (path) => {
-    try {
-      const response = await supabase.storage.from('avatars').download(path);
-      if (response.error) throw response.error;
-      const url = URL.createObjectURL(response.data);
-      setAvatarUrl(url);
-    } catch (error) {
-      console.error('Errore nel download avatar:', error.message);
-      setAvatarUrl(null);
-    }
-  };
 
   const handleAvatarChange = async (event) => {
     const file = event.target.files?.[0];
@@ -58,8 +41,8 @@ export default function AccountPage() {
       setErrorMsg(error.message);
     } else {
       setSuccess(true);
-      fetchAvatar(filePath);
-      if (typeof refreshUser === 'function') refreshUser(); // aggiorna navbar
+      // Usa refreshAvatar dal contesto per aggiornare l'avatar ovunque
+      refreshAvatar();
       setTimeout(() => setSuccess(false), 3000);
     }
   };
