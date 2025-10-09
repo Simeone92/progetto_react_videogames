@@ -1,7 +1,5 @@
-// src/hooks/useSupabaseSession.jsx
 import { useEffect, useState } from 'react';
-import { supabase } from '../supabase/supabase-client';
-
+import supabase from '../supabase/supabase-client';
 
 export const useSupabaseSession = () => {
   const [session, setSession] = useState(null);
@@ -12,18 +10,28 @@ export const useSupabaseSession = () => {
     let mounted = true;
 
     const getSession = async () => {
-      const {
-        data: { session },
-      } = await supabase.auth.getSession();
+      try {
+        const {
+          data: { session },
+          error,
+        } = await supabase.auth.getSession();
 
-      if (!mounted) return;
+        if (error) {
+          console.error("Errore nel recupero della sessione:", error.message);
+        }
 
-      if (session?.user) {
-        setSession(session);
-        setUser(session.user);
+        if (!mounted) return;
+
+        if (session?.user) {
+          setSession(session);
+          setUser(session.user);
+        }
+
+        setLoading(false);
+      } catch (err) {
+        console.error("Errore inatteso:", err);
+        setLoading(false);
       }
-
-      setLoading(false);
     };
 
     getSession();

@@ -8,22 +8,18 @@ import SearchPage from "../pages/searchpage/index.jsx";
 import Register from "../pages/register/index.jsx";
 import Login from "../pages/login/index.jsx";
 import ProtectedWrapper from "../components/ProtectedWrapper.jsx";
+import UserPage from "../pages/Account/index.jsx";
+import NotFoundPage from "../components/NotFoundPage.jsx"; // importazione componente
 
 const router = createBrowserRouter([
   {
     path: "/",
-    Component: Layout, 
+    Component: Layout,
     children: [
+      { path: "login", element: <Login /> },
+      { path: "register", element: <Register /> },
       {
-        path: "login",       
-        element: <Login />,
-      },
-      {
-        path: "register",    
-        element: <Register />,
-      },
-      {
-        path: "",     
+        path: "",
         element: <ProtectedWrapper />,
         children: [
           { index: true, element: <Home /> },
@@ -31,8 +27,10 @@ const router = createBrowserRouter([
           { path: "games/:slug/:id", element: <GamesDetailsPage /> },
           { path: "demo/:slug", element: <GenreDetailsPage /> },
           { path: "search", element: <SearchPage /> },
+          { path: "user-page", element: <UserPage /> },
         ],
       },
+      { path: "*", element: <NotFoundPage /> },
     ],
   },
 ]);
