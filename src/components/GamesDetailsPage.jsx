@@ -1,13 +1,11 @@
-
 import React from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import useFetch from '../hooks/useFetch';
 import ToggleFavorite from './ToggleFavorite';
+import Chatbox from '../components/Chatbox';
 
 const BASE_API_URL = 'https://api.rawg.io/api/games/';
 const API_KEY = '9725505ebbd548c3b390be11060050e5';
-
-// Componente helper per l'immagine
 const LoadImage = ({ image, title, className = "" }) => (
   <img
     src={image || 'https://placehold.co/1200x675/1f2937/ffffff?text=No+Image'}
@@ -100,6 +98,10 @@ export default function GameDetailsPage() {
                 Visita il Sito Ufficiale
               </a>
             )}
+          </div>
+          <h2 className="text-3xl font-bold text-white border-b border-gray-700 pb-2 mt-12">Chat Gamers Realtime</h2>
+          <div className="style-chatbox">
+            <Chatbox game={game}/>
           </div>
         </section>
 

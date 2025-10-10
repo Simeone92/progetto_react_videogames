@@ -21,10 +21,8 @@ const AuthGuardPage = () => {
 
   return (
     <div className="relative flex flex-col items-center justify-center p-8 text-center w-full min-h-screen text-white overflow-x-hidden">
-      {/* Sfondo */}
       <div className="fixed inset-0 bg-gradient-to-br from-purple-900 via-blue-900 to-sky-900 opacity-50"></div>
 
-      {/* Particelle animate */}
       <div className="fixed inset-0 overflow-hidden">
         {particles.map((particle) => {
           const Icon = particle.Icon;

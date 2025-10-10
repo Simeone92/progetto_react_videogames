@@ -2,14 +2,11 @@ import React from 'react';
 import { Link } from "react-router-dom";
 import Fetch from '../hooks/useFetch';
 
-// Helper component RouterLink
 const RouterLink = ({ to, className, children }) => (
   <Link to={to} className={className}>
     {children}
   </Link>
-);
-
-// Helper component LoadImage
+)
 const LoadImage = ({ image, title, className = "" }) => (
   <img
     src={image || 'https://placehold.co/400x300/1f2937/ffffff?text=No+Image'}
@@ -20,8 +17,6 @@ const LoadImage = ({ image, title, className = "" }) => (
   />
 );
 
-
-// Componente CardGame (con altezza fissa e colori aggiornati)
 function CardGame({ game }) {
   const {
     background_image: image,
@@ -51,7 +46,6 @@ function CardGame({ game }) {
       <div className="card-body p-5 md:w-2/3 w-full flex flex-col justify-between md:h-full">
 
         <div className="flex justify-between items-start mb-3">
-          {/* Titolo lasciato a indigo-400 */}
           <h2 className="card-title text-2xl font-extrabold leading-tight text-indigo-400 mr-4">
             {name}
           </h2>
@@ -62,15 +56,11 @@ function CardGame({ game }) {
 
         <div className="space-y-1 mb-4">
           <p className="text-sm text-gray-300">
-            {/* Testo etichetta bianco */}
             <span className="font-semibold text-white">Tipo:</span>
-            {/* Testo valore grigio chiaro */}
             <span className="ml-1 text-gray-300" title={genresList}>Genere Principale</span>
           </p>
           <p className="text-sm text-gray-300">
-            {/* Testo etichetta bianco */}
             <span className="font-semibold text-white">Dettagli:</span>
-            {/* Testo valore grigio chiaro */}
             <span className="ml-1 text-gray-300">Dati API: {released}</span>
           </p>
         </div>
@@ -96,14 +86,12 @@ export default function GameCatalog() {
   const { data: genresData, loading: genresLoading, error: genresError } = Fetch(genreUrl);
 
   const allGenres = genresData?.results || [];
-
-  // Mappatura dei generi per adattarli al componente CardGame
   const genresAsGames = allGenres.map(genre => ({
     id: genre.id,
     name: genre.name,
     slug: genre.slug,
     background_image: genre.image_background,
-    rating: genre.games_count, // Conteggio giochi mappato al campo 'rating'
+    rating: genre.games_count, 
     released: 'Generato da API',
     genres: [],
   }));
@@ -114,7 +102,6 @@ export default function GameCatalog() {
       <div className="max-w-4xl mx-auto">
 
         <div className="flex justify-between items-center mb-6">
-          {/* BOTTONE TORNA ALLA HOME: Migliorato lo stile per risaltare */}
           <RouterLink
             to="/"
             className="btn btn-sm btn-outline text-indigo-600 border-indigo-600 hover:bg-indigo-600 hover:text-white font-bold transition duration-300"
@@ -124,7 +111,6 @@ export default function GameCatalog() {
           </RouterLink>
 
           <h1 className="text-4xl font-extrabold text-gray-900 text-center">Catalogo Generi</h1>
-          {/* Div vuoto per bilanciare il bottone sul lato opposto (opzionale, ma aiuta il layout se l'h1 è centrato) */}
           <div className="w-[100px] h-0"></div>
         </div>
 
