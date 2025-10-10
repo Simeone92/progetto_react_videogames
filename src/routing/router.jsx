@@ -11,6 +11,7 @@ import ProtectedWrapper from "../components/ProtectedWrapper.jsx";
 import UserPage from "../pages/Account/index.jsx";
 import NotFoundPage from "../components/NotFoundPage.jsx";
 import FavoritesPage from "../pages/favorites/index.jsx";
+import GenreList from "../components/GenreList.jsx";
 
 const router = createBrowserRouter([
   {
@@ -27,6 +28,7 @@ const router = createBrowserRouter([
           { path: "GameCatalog", element: <GameCatalog /> },
           { path: "games/:slug/:id", element: <GamesDetailsPage /> },
           { path: "demo/:slug", element: <GenreDetailsPage /> },
+          { path: "genres", element: <GenreList /> },
           { path: "search", element: <SearchPage /> },
           { path: "user-page", element: <UserPage /> },
           { path: "preferiti", element: <FavoritesPage /> },

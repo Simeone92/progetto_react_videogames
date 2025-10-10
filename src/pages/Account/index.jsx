@@ -1,19 +1,22 @@
-import { useRef, useState } from 'react';
+import { useRef, useState, useContext } from 'react';
 import supabase from '../../supabase/supabase-client';
 import { useSupabaseSession } from '../../hooks/useSupabaseSession';
 import { useAvatar } from '../../hooks/useAvatar';
 import { FiCamera } from 'react-icons/fi';
 import { useNavigate } from 'react-router-dom';
+import FavoritesContext from '../../context/FavoritesContext';
 
 export default function AccountPage() {
   const { user, loading, handleLogout } = useSupabaseSession();
   const { avatarUrl, refreshAvatar } = useAvatar();
+  const { favorites } = useContext(FavoritesContext);
   const [uploading, setUploading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
 
   const fileInputRef = useRef(null);
   const navigate = useNavigate();
+  const favoriteGames = favorites.slice(0, 3);
 
   const handleAvatarChange = async (event) => {
     const file = event.target.files?.[0];
@@ -41,7 +44,6 @@ export default function AccountPage() {
       setErrorMsg(error.message);
     } else {
       setSuccess(true);
-      // Usa refreshAvatar dal contesto per aggiornare l'avatar ovunque
       refreshAvatar();
       setTimeout(() => setSuccess(false), 3000);
     }
@@ -66,12 +68,11 @@ export default function AccountPage() {
   }
 
   return (
-    <div className="relative flex flex-col items-center justify-center p-8 text-center w-full min-h-screen text-white overflow-x-hidden">
-      <div className="fixed inset-0 bg-gradient-to-br from-purple-900 via-blue-900 to-sky-900 opacity-70 -z-10"></div>
-
-      <div className="card w-full max-w-xl bg-gradient-to-tr from-blue-950 to-sky-900 text-white shadow-xl rounded-lg overflow-hidden">
+    <div className="relative flex flex-col items-center justify-center p-8 w-full min-h-screen text-white overflow-x-hidden">
+      <div className="fixed inset-0 bg-gradient-to-br from-purple-700 via-blue-600 to-sky-700 opacity-70 -z-10"></div>
+      <div className="card w-full max-w-xl bg-gradient-to-tr from-blue-500 to-sky-700 text-black shadow-xl rounded-lg overflow-hidden mb-12">
         <div className="card-body">
-          <h2 className="text-3xl font-bold text-center mb-6 text-white">👤 Il tuo account</h2>
+          <h2 className="text-3xl font-bold text-center mb-6 text-black">👤 Il tuo account</h2>
 
           <div className="flex flex-col items-center space-y-4 mb-6 relative">
             {avatarUrl ? (
@@ -105,7 +106,7 @@ export default function AccountPage() {
             />
           </div>
 
-          <div className="space-y-2 text-sm">
+          <div className="space-y-2 text-sm text-black">
             <p><strong>Email:</strong> {user.email}</p>
             <p><strong>Username:</strong> {user.user_metadata?.username || 'Non disponibile'}</p>
             <p><strong>ID:</strong> {user.id}</p>
@@ -146,6 +147,58 @@ export default function AccountPage() {
             </button>
           </div>
         </div>
+      </div>
+      <div className="w-full max-w-6xl">
+        <div className="relative mb-6">
+          <h3 className="text-3xl font-bold text-black text-center">⭐ I tuoi giochi preferiti</h3>
+        </div>
+        {favoriteGames.length > 0 ? (
+          <>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {favoriteGames.map((game) => (
+                <div
+                  key={game.game_id}
+                  onClick={() => navigate(`/games/${encodeURIComponent(game.game_name)}/${game.game_id}`)}
+                  className="card bg-gradient-to-br from-blue-900/50 to-purple-900/50 backdrop-blur-sm shadow-xl cursor-pointer hover:scale-105 hover:shadow-2xl transition-all duration-300"
+                >
+                  <figure className="h-56 overflow-hidden">
+                    <img
+                      src={game.game_image || '/placeholder-game.jpg'}
+                      alt={game.game_name}
+                      className="w-full h-full object-cover"
+                    />
+                  </figure>
+                  <div className="card-body p-4">
+                    <h4 className="card-title text-lg text-black line-clamp-2">
+                      {game.game_name}
+                    </h4>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-8 text-center">
+              <button
+                onClick={() => navigate('/preferiti')}
+                className="btn btn-primary btn-wide btn-lg"
+              >
+                Visualizza tutti i preferiti
+              </button>
+            </div>
+          </>
+        ) : (
+          <div className="card bg-gradient-to-br from-blue-900/30 to-purple-900/30 backdrop-blur-sm shadow-xl">
+            <div className="card-body text-center py-12">
+              <p className="text-xl text-white/70 mb-4">Non hai ancora giochi preferiti</p>
+              <button
+                onClick={() => navigate('/')}
+                className="btn btn-primary"
+              >
+                Scopri i giochi
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

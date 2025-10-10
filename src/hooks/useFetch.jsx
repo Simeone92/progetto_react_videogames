@@ -18,6 +18,8 @@ export default function useFetch(url) {
       setError(null);
       setData(null);
 
+      const start = Date.now(); // tempo di inizio
+
       try {
         const response = await fetch(url, { signal });
 
@@ -28,18 +30,20 @@ export default function useFetch(url) {
         const json = await response.json();
         setData(json);
       } catch (error) {
-        if (error.name === 'AbortError') {
-          return;
-        }
+        if (error.name === 'AbortError') return;
         setError(error.message);
         setData(null);
       } finally {
-        if (!signal.aborted) {
-          setLoading(false);
-        }
+        const elapsed = Date.now() - start;
+        const delay = Math.max(0, 600 - elapsed);
+
+        setTimeout(() => {
+          if (!signal.aborted) {
+            setLoading(false);
+          }
+        }, delay);
       }
     };
-
     fetchData();
     return () => {
       abortController.abort();

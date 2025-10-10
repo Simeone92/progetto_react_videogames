@@ -1,18 +1,28 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom"; 
 import { useContext } from "react";
 import FavoritesContext from "../../context/FavoritesContext";
 
 export default function FavoritesPage() {
   const { favorites } = useContext(FavoritesContext);
+  const navigate = useNavigate();
+  const handleGoBack = () => {
+    navigate(-1);
+  };
 
   return (
     <div className="px-4 py-8 max-w-7xl mx-auto">
-      <div className="mb-6">
+      <div className="mb-6 flex space-x-4">
+        <button
+          onClick={handleGoBack}
+          className="btn btn-outline btn-lg text-white border-indigo-500 hover:bg-indigo-600 hover:border-indigo-600 transition duration-300 font-bold w-full sm:w-auto"
+        >
+           Torna indietro
+        </button>
         <Link
           to="/GameCatalog"
-          className="btn btn-outline btn-primary"
+          className="btn btn-outline btn-lg text-white border-indigo-500 hover:bg-indigo-600 hover:border-indigo-600 transition duration-300 font-bold w-full sm:w-auto"
         >
-          ← Torna al catalogo
+          Vai al catalogo 
         </Link>
       </div>
 
@@ -30,7 +40,7 @@ export default function FavoritesPage() {
             <Link
               key={game.game_id}
               to={`/games/${encodeURIComponent(game.game_name)}/${game.game_id}`}
-              className="card bg-sky-500 shadow-xl hover:shadow-2xl transition duration-300 cursor-pointer"
+              className="card bg-gradient-to-br from-blue-900/50 to-purple-900/50 backdrop-blur-sm shadow-xl cursor-pointer hover:scale-105 hover:shadow-2xl transition-all duration-300"
             >
               <figure>
                 <img
