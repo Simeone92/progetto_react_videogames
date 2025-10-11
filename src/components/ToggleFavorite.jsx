@@ -4,8 +4,6 @@ import FavoritesContext from "../context/FavoritesContext";
 export default function ToggleFavorite({ game }) {
   const { favorites, addFavorite, removeFavorite } = useContext(FavoritesContext);
   const [isFavorite, setIsFavorite] = useState(false);
-
-  // Verifica se il gioco è già nei favoriti
   useEffect(() => {
     if (favorites && game) {
       const found = favorites.some(fav => fav.game_id === game.id);
@@ -19,7 +17,6 @@ export default function ToggleFavorite({ game }) {
     } else {
       await addFavorite(game);
     }
-    // Lo stato si aggiornerà automaticamente via context + realtime
   };
 
   return (

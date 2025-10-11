@@ -3,7 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import supabase from '../../supabase/supabase-client';
 import { RegisterSchema, getErrors, validateField } from '../../lib/validationForm';
 import InputField from '../../components/InputField';
-import { Gamepad2, Joystick, Trophy, Zap, Star, Sparkles } from 'lucide-react';
+import { Gamepad2, Joystick, Trophy, Zap, Star, Sparkles, Mail, CheckCircle } from 'lucide-react'; 
 
 export default function RegisterPage() {
   const navigate = useNavigate();
@@ -18,6 +18,7 @@ export default function RegisterPage() {
   const [formErrors, setFormErrors] = useState({});
   const [loading, setLoading] = useState(false);
   const [particles, setParticles] = useState([]);
+  const [showSuccessBanner, setShowSuccessBanner] = useState(false); 
 
   useEffect(() => {
     const icons = [Gamepad2, Joystick, Trophy, Zap, Star, Sparkles];
@@ -44,6 +45,7 @@ export default function RegisterPage() {
   const onSubmit = async (event) => {
     event.preventDefault();
     setLoading(true);
+    setShowSuccessBanner(false); 
 
     const parsed = RegisterSchema.safeParse(formState);
     if (!parsed.success) {
@@ -68,23 +70,27 @@ export default function RegisterPage() {
       if (supabaseError) {
         alert(`Errore di registrazione: ${supabaseError.message}`);
       } else {
-        alert('Registrazione completata! Controlla la tua email per confermare.');
-        navigate('/');
+        setShowSuccessBanner(true);
+        setLoading(false); 
+        setTimeout(() => {
+          navigate('/');
+        }, 3000);
+        
+        return;
       }
     } catch (error) {
       console.error('Errore registrazione:', error);
       alert('Errore imprevisto. Riprova.');
     } finally {
-      setLoading(false);
+      if (!showSuccessBanner) {
+        setLoading(false);
+      }
     }
   };
 
   return (
     <div className="relative flex flex-col items-center justify-center p-8 text-center w-full min-h-screen text-white overflow-x-hidden">
-      {/* Sfondo */}
       <div className="fixed inset-0 bg-gradient-to-br from-purple-900 via-blue-900 to-sky-900 opacity-50"></div>
-
-      {/* Particelle animate */}
       <div className="fixed inset-0 overflow-hidden">
         {particles.map((particle) => {
           const Icon = particle.Icon;
@@ -111,7 +117,18 @@ export default function RegisterPage() {
           );
         })}
       </div>
-
+      {showSuccessBanner && (
+        <div className="fixed top-0 left-0 w-full z-50 p-4 transition-transform duration-500 ease-in-out transform translate-y-0">
+          <div className="alert alert-info shadow-xl max-w-lg mx-auto bg-sky-600 border-none text-white font-bold animate-pulse">
+            <Mail size={24} className="stroke-current flex-shrink-0 h-6 w-6 text-white" />
+            <div className="text-left">
+              <h3 className="text-xl font-bold">Registrazione Riuscita!</h3>
+              <div className="text-sm">Controlla la tua email per confermare l'account. Reindirizzamento...</div>
+            </div>
+            <span className="loading loading-spinner text-white ml-4"></span>
+          </div>
+        </div>
+      )}
       <div className="relative z-10 flex flex-col items-center justify-center w-full mt-16">
         <h1 className="text-5xl md:text-6xl font-black mb-8 bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400 bg-clip-text text-transparent animate-pulse drop-shadow-lg">
           IL GAMEPLAY INFINITO
@@ -134,7 +151,7 @@ export default function RegisterPage() {
             tooltip="Inserisci un indirizzo email valido"
           />
 
-          <div className="flex gap-4">
+          <div className="flex flex-col sm:flex-row gap-4"> 
             <InputField
               name="firstName"
               label="Nome"
@@ -183,8 +200,8 @@ export default function RegisterPage() {
 
           <button
             type="submit"
-            disabled={loading}
-            className={`btn w-full text-lg font-bold text-white bg-sky-600 hover:bg-sky-700 ${loading ? 'btn-disabled loading' : ''}`}
+            disabled={loading || showSuccessBanner}
+            className={`btn w-full text-lg font-bold text-white bg-sky-600 hover:bg-sky-700 ${loading || showSuccessBanner ? 'btn-disabled loading' : ''}`}
           >
             {loading ? 'Registrazione in corso...' : 'Registrati ora'}
           </button>

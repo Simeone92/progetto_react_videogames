@@ -33,8 +33,6 @@ const getColorClassName = (username) => {
 };
 export default function RealtimeChat({ game }) {
   const messagesEndRef = useRef(null);
-
-  // Dati dello stato
   const [messages, setMessages] = useState([]);
   const [loading, setLoading] = useState(true);
 

@@ -3,7 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import supabase from '../../supabase/supabase-client';
 import { LoginSchema, getErrors, validateField } from '../../lib/validationForm';
 import InputField from '../../components/InputField';
-import { Gamepad2, Joystick, Trophy, Zap, Star, Sparkles } from 'lucide-react';
+import { Gamepad2, Joystick, Trophy, Zap, Star, Sparkles, CheckCircle } from 'lucide-react'; // Importata CheckCircle
 
 export default function LoginPage() {
   const navigate = useNavigate();
@@ -11,6 +11,7 @@ export default function LoginPage() {
   const [formErrors, setFormErrors] = useState({});
   const [loading, setLoading] = useState(false);
   const [particles, setParticles] = useState([]);
+  const [showSuccessBanner, setShowSuccessBanner] = useState(false); // NUOVO STATO PER IL BANNER
 
   useEffect(() => {
     const icons = [Gamepad2, Joystick, Trophy, Zap, Star, Sparkles];
@@ -36,6 +37,7 @@ export default function LoginPage() {
   const onSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
+    setShowSuccessBanner(false); // Nasconde eventuali banner precedenti
 
     const parsed = LoginSchema.safeParse(formState);
     if (!parsed.success) {
@@ -49,19 +51,31 @@ export default function LoginPage() {
       if (supabaseError) {
         alert(`Errore di accesso: ${supabaseError.message}`);
       } else {
-        alert("Accesso effettuato! ✅");
-        navigate("/");
+        // MOSTRA BANNER CUSTOMIZZATO E RITARDA IL REINDIRIZZAMENTO
+        setShowSuccessBanner(true);
+        setLoading(false); // Terminare lo stato di loading sul bottone
+
+        // Ritarda la navigazione di 2 secondi per visualizzare il banner
+        setTimeout(() => {
+          navigate("/");
+        }, 2000);
+
+        return; // Non eseguire il finally/setLoading se c'è un reindirizzamento
       }
     } catch (err) {
       console.error("Errore login:", err);
       alert("Errore inaspettato. Riprova.");
     } finally {
-      setLoading(false);
+      // Se c'è stato un errore (e non un reindirizzamento), disabilita il loading.
+      if (!showSuccessBanner) {
+        setLoading(false);
+      }
     }
   };
 
   return (
     <div className="relative flex flex-col items-center justify-center p-8 text-center w-full min-h-screen text-white overflow-x-hidden">
+
       {/* Sfondo sfumato */}
       <div className="fixed inset-0 bg-gradient-to-br from-purple-900 via-blue-900 to-sky-900 opacity-50"></div>
 
@@ -92,6 +106,20 @@ export default function LoginPage() {
           );
         })}
       </div>
+
+      {/* BANNER DI SUCCESSO CUSTOMIZZATO (DAISYUI ALERT) */}
+      {showSuccessBanner && (
+        <div className="fixed top-0 left-0 w-full z-50 p-4 transition-transform duration-500 ease-in-out transform translate-y-0">
+          <div className="alert alert-success shadow-xl max-w-lg mx-auto bg-green-600 border-none text-white font-bold animate-pulse">
+            <CheckCircle size={24} className="stroke-current flex-shrink-0 h-6 w-6 text-white" />
+            <div className="text-left">
+              <h3 className="text-xl font-bold">Accesso Riuscito!</h3>
+              <div className="text-sm">Reindirizzamento in corso, bentornato! 🚀</div>
+            </div>
+            <span className="loading loading-spinner text-white ml-4"></span>
+          </div>
+        </div>
+      )}
 
       {/* Contenuto principale */}
       <div className="relative z-10 flex flex-col items-center justify-center w-full mt-16">
@@ -124,8 +152,8 @@ export default function LoginPage() {
 
           <button
             type="submit"
-            disabled={loading}
-            className={`btn w-full text-lg font-bold text-white bg-sky-600 hover:bg-sky-700 ${loading ? 'btn-disabled loading' : ''}`}
+            disabled={loading || showSuccessBanner} // Disabilita il pulsante durante l'attesa del reindirizzamento
+            className={`btn w-full text-lg font-bold text-white bg-sky-600 hover:bg-sky-700 ${loading || showSuccessBanner ? 'btn-disabled loading' : ''}`}
           >
             {loading ? 'Accesso in corso...' : 'Accedi'}
           </button>
