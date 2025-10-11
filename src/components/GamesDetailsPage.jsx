@@ -3,7 +3,6 @@ import { useParams, useNavigate } from 'react-router-dom';
 import useFetch from '../hooks/useFetch';
 import ToggleFavorite from './ToggleFavorite';
 import Chatbox from '../components/Chatbox';
-
 const BASE_API_URL = 'https://api.rawg.io/api/games/';
 const API_KEY = '9725505ebbd548c3b390be11060050e5';
 const LoadImage = ({ image, title, className = "" }) => (
@@ -57,16 +56,18 @@ export default function GameDetailsPage() {
   const publishersList = game.publishers?.map(p => p.name).join(", ") || 'N/A';
 
   return (
-    <div className="min-h-screen bg-gray-900 text-white p-4 md:p-12">
-      <header className="mb-10 border-b border-gray-700 pb-6 flex justify-between items-center">
-        <h1 className="text-4xl md:text-6xl font-extrabold text-indigo-400 leading-tight">
+    <div className="min-h-screen bg-gray-900 text-white p-4 md:p-12 pt-20">
+      <header className="mb-8 md:mb-10 border-b border-gray-700 pb-4 md:pb-6 flex flex-wrap justify-between items-center gap-y-4">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold text-indigo-400 leading-tight min-w-0 flex-1">
           {game.name}
         </h1>
-        <div className="flex items-center gap-4">
-          <div className="text-3xl font-bold bg-yellow-400 text-gray-900 p-3 rounded-xl flex-shrink-0">
+        <div className="flex items-center gap-2 sm:gap-4 flex-shrink-0 ml-auto">
+          <div className="text-xl sm:text-3xl font-bold bg-yellow-400 text-gray-900 p-2 sm:p-3 rounded-xl flex-shrink-0">
             ⭐ {game.rating || 'N/A'}
           </div>
-          <ToggleFavorite game={game} />
+          <div className="flex-shrink-0">
+            <ToggleFavorite game={game} />
+          </div>
         </div>
       </header>
 
@@ -101,7 +102,7 @@ export default function GameDetailsPage() {
           </div>
           <h2 className="text-3xl font-bold text-white border-b border-gray-700 pb-2 mt-12">Chat Gamers Realtime</h2>
           <div className="style-chatbox">
-            <Chatbox game={game}/>
+            <Chatbox game={game} />
           </div>
         </section>
 

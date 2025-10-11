@@ -98,22 +98,26 @@ export default function GameCatalog() {
 
 
   return (
-    <div className="min-h-screen bg-sky-400 p-8 pt-20">
+    <div className="min-h-screen bg-sky-400 p-4 pt-20 sm:p-8">
       <div className="max-w-4xl mx-auto">
-
-        <div className="flex justify-between items-center mb-6">
+        <div className="mb-4">
           <RouterLink
             to="/"
             className="btn btn-sm btn-outline text-indigo-600 border-indigo-600 hover:bg-indigo-600 hover:text-white font-bold transition duration-300"
           >
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6" /></svg>
-            Home Catalogo
+            <span className="hidden sm:inline">Home Catalogo</span>
           </RouterLink>
-
-          <h1 className="text-4xl font-extrabold text-gray-900 text-center">Catalogo Generi</h1>
-          <div className="w-[100px] h-0"></div>
         </div>
-
+        <div className="text-center mb-6 sm:mb-8">
+          <h1 className="
+            text-3xl sm:text-4xl lg:text-5xl 
+            font-extrabold text-gray-900 
+            leading-tight
+          ">
+            Catalogo Generi
+          </h1>
+        </div>
         <div className="space-y-6">
 
           {genresLoading && <p className="text-center text-gray-700 text-lg">Caricamento generi...</p>}
